@@ -23,8 +23,12 @@ def convert(input_path, output_path):
 def main(arguments=None):
     """Прочитать параметры и вернуть код завершения."""
     options = argparse.ArgumentParser(description="Перевод конфигурации в YAML")
-    options.add_argument("--input", type=Path, required=True, help="входной файл")
-    options.add_argument("--output", type=Path, required=True, help="файл YAML")
+    options.add_argument(
+        "--input", type=Path, required=True, help="входной файл"
+    )
+    options.add_argument(
+        "--output", type=Path, required=True, help="файл YAML"
+    )
     paths = options.parse_args(arguments)
     try:
         convert(paths.input, paths.output)
