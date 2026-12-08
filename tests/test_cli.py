@@ -14,7 +14,7 @@ from src.main import main
 class CliTests(unittest.TestCase):
     """Проверить запуск с параметрами и обработку ошибок."""
 
-    def setUp(self):
+    def prepare_paths(self):
         """Подготовить временные пути для каждого теста."""
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
@@ -31,6 +31,7 @@ class CliTests(unittest.TestCase):
 
     def test_write_yaml(self):
         """Записать YAML, который читается обратно без потери типов."""
+        self.prepare_paths()
         self.input.write_text("{on -> [+2; -1].}", encoding="utf-8")
         self.assertEqual(self.run_command(), (0, ""))
         result = yaml.safe_load(self.output.read_text(encoding="utf-8"))
@@ -38,6 +39,7 @@ class CliTests(unittest.TestCase):
 
     def test_parse_failure_keeps_output(self):
         """Сохранить предыдущий результат при ошибке во входном файле."""
+        self.prepare_paths()
         self.input.write_text("[1 2]", encoding="utf-8")
         self.output.write_text("previous\n", encoding="utf-8")
         code, message = self.run_command()
@@ -47,6 +49,7 @@ class CliTests(unittest.TestCase):
 
     def test_missing_input(self):
         """Сообщить об отсутствующем входном файле."""
+        self.prepare_paths()
         code, message = self.run_command()
         self.assertEqual(code, 1)
         self.assertIn("in.cfg", message)
@@ -54,6 +57,7 @@ class CliTests(unittest.TestCase):
 
     def test_bad_output_path(self):
         """Сообщить, если выходной файл нельзя создать."""
+        self.prepare_paths()
         self.input.write_text("1", encoding="utf-8")
         self.output = self.output.parent / "missing" / "out.yaml"
         code, message = self.run_command()
@@ -62,6 +66,7 @@ class CliTests(unittest.TestCase):
 
     def test_same_input_and_output(self):
         """Сохранить исходник, если оба пути ведут к одному файлу."""
+        self.prepare_paths()
         self.input.write_text("1", encoding="utf-8")
         self.output = self.input
         code, message = self.run_command()
