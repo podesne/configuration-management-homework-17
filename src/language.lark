@@ -1,0 +1,29 @@
+start: declaration* value
+declaration: _VAR NAME "=" value ";"
+
+?value: INTEGER -> number
+      | array
+      | mapping
+      | expression
+array: "[" [value (";" value)* ";"?] "]"
+mapping: "{" pair* "}"
+pair: NAME "->" value "."
+
+expression: "|" calculation "|"
+?calculation: SIGN operand operand -> operation
+            | CONCAT operand operand -> operation
+            | SORT operand           -> operation
+            | NAME                 -> reference
+?operand: value
+        | NAME -> reference
+
+SIGN: "+" | "-" | "*"
+_VAR: /var(?=\s)/
+CONCAT: /concat(?![a-zA-Z0-9])/
+SORT: /sort(?![a-zA-Z0-9])/
+NAME: /[a-zA-Z][a-zA-Z0-9]*/
+INTEGER: /[+-]?(?:[1-9][0-9]*|0)(?![0-9])/
+COMMENT: /'[^\r\n]*/
+%import common.WS
+%ignore WS
+%ignore COMMENT
