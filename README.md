@@ -13,19 +13,23 @@
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-sh run.sh --input examples/server.cfg --output server.yaml
+mkdir -p output
+sh run.sh --input examples/server.cfg --output output/server.yaml
 ```
 
 | Параметр | Что указать |
 | --- | --- |
 | `--input` | Путь к конфигурации в UTF-8. Обязателен. |
-| `--output` | Путь для записи YAML. Обязателен. |
+| `--output` | Путь для записи YAML в UTF-8. Обязателен. |
 | `--help` | Показать справку по команде. |
 
-Скрипт ищет относительные пути от папки проекта. Папку для выходного
+Относительные пути задаются от папки проекта. Папку для выходного
 файла создайте заранее. При ошибке синтаксиса или вычисления программа
 указывает место ошибки в формате «строка:столбец». Программа записывает
 YAML после проверки всего файла.
+
+Скрипт запускает `python3`. Другой интерпретатор можно указать через
+переменную окружения `PYTHON`.
 
 ## Синтаксис
 
@@ -73,7 +77,7 @@ YAML после проверки всего файла.
 и смещения. Проверка доступности сервера использует тот же порт.
 
 ```sh
-sh run.sh --input examples/server.cfg --output server.yaml
+sh run.sh --input examples/server.cfg --output output/server.yaml
 ```
 
 ```yaml
@@ -96,7 +100,7 @@ healthCheck:
 грядки своя длительность полива в минутах.
 
 ```sh
-sh run.sh --input examples/greenhouse.cfg --output greenhouse.yaml
+sh run.sh --input examples/greenhouse.cfg --output output/greenhouse.yaml
 ```
 
 ```yaml
